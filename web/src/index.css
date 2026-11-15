@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Themes. Mid-tone grounds: neither night nor paper. Each theme sets the
+   raw tokens below; everything else (the terminal-ux midnight contract,
+   the studio palette, the strata channels) is derived from them.
+
+   Agent hues are validated per theme against the plate they are drawn on
+   (OKLab ΔE ≥ 15 normal, ≥ 8.6 CVD on the light themes and 6.7 on Dusk,
+   where the sigils carry identity too; ≥ 3:1 contrast). */
+
+html[data-theme='tidewater'] {
+  --ground: #a9b5be; --panel: #bcc6cd; --plate: #d3dbe0; --raised: #c7d0d6; --well: #b1bcc4;
+  --line: #94a1ab; --line-soft: #a9b4bd;
+  --ink: #0f1a21; --body: #1e2b34; --muted: #3a4853; --faint: #44525d;
+  --accent: #18323f; --accent-ink: #e3eaee;
+  --a-claude: #9d2205; --a-codex: #067f62; --a-grok: #966908; --a-agy: #0366b9; --a-cursor: #940786;
+  color-scheme: light;
+}
+html[data-theme='lichen'] {
+  --ground: #aeb4a2; --panel: #c0c5b4; --plate: #d5d9cb; --raised: #c9cdbd; --well: #b6bba9;
+  --line: #979d8a; --line-soft: #abb09e;
+  --ink: #141a12; --body: #232b20; --muted: #3d4639; --faint: #475040;
+  --accent: #2b3a26; --accent-ink: #e6e9de;
+  --a-claude: #9d2205; --a-codex: #067f62; --a-grok: #966908; --a-agy: #0366b9; --a-cursor: #940786;
+  color-scheme: light;
+}
+html[data-theme='adobe'] {
+  --ground: #bba79e; --panel: #cbbab1; --plate: #ddd0c8; --raised: #d3c4bb; --well: #c1aea4;
+  --line: #a8958b; --line-soft: #b9a79d;
+  --ink: #1e130f; --body: #2e211b; --muted: #4a3a32; --faint: #56453d;
+  --accent: #3d241c; --accent-ink: #f1e7e1;
+  --a-claude: #9d2205; --a-codex: #067f62; --a-grok: #966908; --a-agy: #0366b9; --a-cursor: #940786;
+  color-scheme: light;
+}
+html[data-theme='dusk'] {
+  --ground: #474a50; --panel: #505359; --plate: #2b2d31; --raised: #595d64; --well: #3f4247;
+  --line: #686c74; --line-soft: #5d6168;
+  --ink: #f6f2eb; --body: #e8e3dc; --muted: #d6d1c9; --faint: #cbc5bd;
+  --accent: #ece2ce; --accent-ink: #2a2b2f;
+  --a-claude: #c65245; --a-codex: #169381; --a-grok: #9c9010; --a-agy: #4f82f1; --a-cursor: #c354cf;
+  color-scheme: dark;
+}
+
+:root {
+  /* Strata channels: the work in ink, edits in the agent's own hue. */
+  --ch-talk: color-mix(in oklab, var(--ink) 18%, var(--plate));
+  --ch-read: color-mix(in oklab, var(--ink) 40%, var(--plate));
+  --ch-run: color-mix(in oklab, var(--ink) 70%, var(--plate));
+  --ch-reach: color-mix(in oklab, var(--ink) 52%, var(--plate));
+  --ok: #2f7d4f; --warn: #9a6a00; --err: #a3271b;
+
+  /* terminal-ux midnight contract */
+  --m-base: var(--ground); --m-surface: var(--panel); --m-elevated: var(--raised); --m-raised: var(--raised);
+  --m-input: var(--well); --m-border: var(--line); --m-border-subtle: var(--line-soft); --m-border-glow: var(--muted);
+  --m-text-primary: var(--ink); --m-text-secondary: var(--body); --m-text-body: var(--body); --m-text-muted: var(--muted);
+  --m-text-subdued: var(--faint); --m-text-disabled: var(--faint); --m-text-hint: var(--faint); --m-text-label: var(--muted);
+  --m-accent: var(--accent); --m-accent-bright: var(--ink); --m-accent-glow: var(--ink);
+  --m-danger: var(--err); --m-warning: var(--warn); --m-success: var(--ok);
+
+  /* terminal-ux studio palette */
+  --studio-ground: var(--ground); --studio-header: var(--panel); --studio-panel: var(--panel); --studio-card: var(--raised);
+  --studio-selected: var(--raised); --studio-segment: var(--plate); --studio-line: var(--line); --studio-track: var(--well);
+  --studio-text: var(--ink); --studio-text-body: var(--body); --studio-text-muted: var(--muted); --studio-text-faint: var(--faint);
+  --studio-text-quiet: var(--faint); --studio-text-dim: var(--faint); --studio-accent: var(--accent); --studio-accent-line: var(--muted);
+  --studio-ink: var(--accent-ink); --studio-link: var(--ink); --studio-inspector: var(--panel); --studio-terminal: var(--plate);
+  --studio-dashed: var(--line); --studio-notice: var(--body);
+  --studio-radius: 0.5;
+
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--body);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--line); }
+*::-webkit-scrollbar-track { background: transparent; }
+::selection { background: color-mix(in oklab, var(--ink) 22%, transparent); }
+
+.mono { font-family: var(--mono); font-size: 12px; }
+.plate { background: var(--plate); box-shadow: inset 0 0 0 1px var(--line-soft); }
+
+/* Rendered agent prose. */
+.prose { color: var(--body); line-height: 1.6; max-width: 78ch; overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0.5em 0; }
+.prose h1, .prose h2, .prose h3, .prose h4 { color: var(--ink); font-weight: 600; font-size: 1em; margin: 1em 0 0.35em; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0.4em 0; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose code { font: 0.9em var(--mono); background: var(--plate); padding: 0 0.3em; }
+.prose pre { font: 12px/1.5 var(--mono); background: var(--plate); padding: 0.7em 0.9em; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose table { border-collapse: collapse; font-size: 0.92em; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line-soft); padding: 0.25em 0.55em; text-align: left; }
+.prose blockquote { border-left: 2px solid var(--line); margin: 0.5em 0; padding-left: 0.9em; color: var(--muted); }
+
+.turn { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
