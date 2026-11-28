@@ -6,7 +6,7 @@ import { Inspector } from './Inspector.jsx'
 import { Loom } from './Loom.jsx'
 import { SessionList } from './SessionList.jsx'
 import { Sigil } from './Sigil.jsx'
-import { AGENTS, guessHome, projectName, span } from './model.js'
+import { AGENTS, guessHome, plural, projectName, span } from './model.js'
 import { THEMES, readTheme, writeTheme } from './themes.js'
 
 const DAY = 86400000
@@ -200,7 +200,7 @@ export function App() {
           <h1 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--ink)', letterSpacing: '-0.01em' }}>Sessions</h1>
         </div>
         <span style={{ color: 'var(--muted)', fontSize: 13 }}>
-          {sessions ? `${all.length} sessions in ${projects} projects on this machine` : error ? '' : 'Reading sessions…'}
+          {sessions ? `${plural(all.length, 'session', 'sessions')} in ${plural(projects, 'project', 'projects')} on this machine` : error ? '' : 'Reading sessions…'}
         </span>
         {error && <span style={{ color: 'var(--err)', fontSize: 13 }}>{error}</span>}
         <div style={{ marginLeft: 'auto' }}>

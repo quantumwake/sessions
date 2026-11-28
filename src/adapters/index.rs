@@ -16,7 +16,7 @@ use crate::domain::{Session, SessionKey};
 use crate::ports::{Index, Located, Stamp, StoredSummary};
 
 /// Bumped when the digest's shape or meaning changes, so old entries are rebuilt.
-const VERSION: &str = "v5";
+const VERSION: &str = "v6";
 
 pub struct DiskIndex {
     root: PathBuf,

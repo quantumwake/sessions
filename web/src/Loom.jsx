@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Sigil } from './Sigil.jsx'
-import { agentName, span, stamp, ticks, weave } from './model.js'
+import { agentName, plural, span, stamp, ticks, weave } from './model.js'
 
 // The loom: time runs left to right, one lane per project. Each session
 // is a thread from its first to its last activity, in its agent's hue;
@@ -150,7 +150,7 @@ function ThreadTip({ s, px, py, width }) {
         {agentName(s.agent)}, {s.started ? `${stamp(s.started)} to ` : ''}{stamp(s.updated)}
       </div>
       <div style={{ marginTop: 2, color: 'var(--muted)' }}>
-        {s.stats.prompts} prompts, {s.stats.tool_calls} tool calls{s.edited ? `, ${s.edited} files edited` : ''}
+        {plural(s.stats.prompts, 'prompt', 'prompts')}, {plural(s.stats.tool_calls, 'tool call', 'tool calls')}{s.edited ? `, ${plural(s.edited, 'file', 'files')} edited` : ''}
       </div>
     </div>
   )

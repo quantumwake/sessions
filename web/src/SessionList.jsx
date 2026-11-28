@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Sigil } from './Sigil.jsx'
 import { Strata } from './Strata.jsx'
-import { agentName, ago, projectName } from './model.js'
+import { agentName, ago, plural, projectName } from './model.js'
 
 export function SessionList({ sessions, selected, onSelect, hits, empty }) {
   const list = useRef(null)
@@ -36,7 +36,7 @@ export function SessionList({ sessions, selected, onSelect, hits, empty }) {
               </div>
               <div style={{ display: 'flex', gap: 10, color: 'var(--faint)', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden' }}>
                 <span className="mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{projectName(s.cwd)}</span>
-                <span>{s.stats.prompts} prompts</span>
+                <span>{plural(s.stats.prompts, 'prompt', 'prompts')}</span>
                 {s.edited > 0 && <span>{s.edited} edited</span>}
               </div>
               {hit?.snippets?.[0] && (

@@ -292,7 +292,10 @@ const PATH_KEYS: [&str; 9] =
 fn touched(call: &ToolCall, beat: Beat, cwd: Option<&Path>) -> Vec<(String, bool)> {
     let edit = beat == Beat::Edit;
     let mut out: Vec<(String, bool)> = patch_files(&call.input).into_iter().map(|p| (p, true)).collect();
-    if let Value::Object(map) = &call.input {
+    // A search's path is where it looked, not a file it read.
+    let n = call.name.to_ascii_lowercase();
+    let search = ["grep", "glob", "search", "find", "list"].iter().any(|s| n.contains(s));
+    if let (Value::Object(map), false) = (&call.input, search) {
         for k in PATH_KEYS {
             if let Some(Value::String(p)) = map.get(k) {
                 out.push((p.clone(), edit));
@@ -407,6 +410,7 @@ mod tests {
                 Message::user("/arm", None),
                 Message::user("fix the login bug in auth.rs", None),
                 Message::tool(call("Read", json!({"file_path": "src/auth.rs"})), None),
+                Message::tool(call("Grep", json!({"pattern": "login", "path": "/repo"})), None),
                 Message::tool(call("apply_patch", json!({"input": "*** Update File: src/auth.rs\n+x"})), None),
                 Message::tool(call("shell", json!({"command": ["bash", "-lc", "cargo test"]})), None),
                 Message::assistant("Fixed, see https://github.com/acme/app/pull/12", None),
@@ -416,14 +420,15 @@ mod tests {
         let s = digest(SessionKey::new(Agent::Codex, "x"), &t, "/f".into(), 1, Utc::now());
         assert_eq!(s.goal.as_deref(), Some("fix the login bug in auth.rs"));
         assert_eq!(s.title, "fix the login bug in auth.rs");
+        assert_eq!(s.assets.files.len(), 1, "a search's path is not a file");
         assert_eq!(s.assets.files[0].path, "/repo/src/auth.rs");
         assert_eq!((s.assets.files[0].reads, s.assets.files[0].edits), (1, 1));
         assert_eq!(s.assets.commands, vec!["cargo test"]);
         assert_eq!(s.assets.links, vec!["https://github.com/acme/app/pull/12"]);
         assert_eq!(s.stats.prompts, 2);
         assert_eq!(tail(&format!("{}\n\nthe end", "x".repeat(2000)), 16), "…\n\nthe end");
-        assert_eq!(s.stats.tool_calls, 3);
+        assert_eq!(s.stats.tool_calls, 4);
         let total: u16 = s.rhythm.iter().flat_map(|c| c.iter()).sum();
-        assert_eq!(total, 6);
+        assert_eq!(total, 7);
     }
 }
